@@ -155,10 +155,11 @@ class PrintablePdf extends view_state {
 
         $this->view_helper->display_usersessions();
         $html = ob_get_clean();
-        file_put_contents('out.html', $html);
 
         // create new PDF document
         $pdf = new \pdf(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+        // Restrict editing while allowing the report to open and print without a password.
+        $pdf->setProtection(['modify', 'annot-forms', 'fill-forms', 'assemble'], '', bin2hex(random_bytes(32)), 3);
 
         // set document information
         $site = get_site();
@@ -195,10 +196,7 @@ class PrintablePdf extends view_state {
         // reset pointer to the last page
         $pdf->lastPage();
 
-        // ---------------------------------------------------------
-
-        //Close and output PDF document
-        $pdf->Output($title . '.pdf', 'I');
+        $pdf->Output(clean_filename($title) . '.pdf', 'I');
     }
 
 }
@@ -246,7 +244,7 @@ class DisplayOnScreen extends view_state {
     }
 
     function display_user_sessions() {
-        $this->view_helper->display_log_button();
+        $this->view_helper->display_user_report_buttons();
         echo '<br />';
         $this->display_offline_session_form();
         $this->view_helper->display_usersessions();

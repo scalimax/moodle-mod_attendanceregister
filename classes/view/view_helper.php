@@ -91,7 +91,7 @@ class view_helper {
                 $newtrackedusers = attendanceregister_get_tracked_users($register);
                 foreach ($newtrackedusers as $user) {
                     $progressbar = new \progress_bar('recalcbar_' . $user->id, 500, true);
-                    attendanceregister_force_recalc_user_sessions($register, $user->id, $progressbar, false);
+                    attendanceregister_force_recalc_user_sessions($register, $user->id, $progressbar, true);
                     // No delete needed, having done before [issue #14].
                 }
                 $this->trackedusers = new \attendanceregister_tracked_users($register, $usercaps,  $groupid);
@@ -120,9 +120,23 @@ class view_helper {
     }
 
     function display_usersessions() {
-        //echo \html_writer::div(\html_writer::table($this->usersessions->useraggregates->html_table()), 'table-responsive');
-        //echo \html_writer::div(\html_writer::table($this->usersessions->html_table()), 'table-responsive');
+        $options = ['context' => $this->context->get_course_context()];
+        $coursedetails = [
+            [get_string('shortnamecourse'), format_string($this->course->shortname, true, $options)],
+            [get_string('fullnamecourse'), format_string($this->course->fullname, true, $options)],
+        ];
 
+        echo \html_writer::start_tag('div', ['class' => 'attendanceregister-report-details']);
+        foreach ([$coursedetails, $this->active_user->report_profile_details($this->context)] as $details) {
+            $items = [];
+            foreach ($details as [$label, $value]) {
+                $items[] = \html_writer::tag('strong', $label) . ' ' . $value;
+            }
+            if ($items) {
+                echo \html_writer::tag('p', implode(' &middot; ', $items));
+            }
+        }
+        echo \html_writer::end_tag('div');
         echo \html_writer::table($this->usersessions->useraggregates->html_table());
         echo \html_writer::table($this->usersessions->html_table());
     }
@@ -208,7 +222,7 @@ class view_helper {
         echo $this->OUTPUT->container_end();
     }
 
-    function display_log_button() {
+    function display_user_report_buttons() {
         echo $this->OUTPUT->container_start('attendanceregister_buttonbar btn-group');
         if ($this->usercaps->canviewother /* && !$printable*/) {
             echo $this->OUTPUT->single_button(attendanceregister_makeurl($this->register),
@@ -217,6 +231,14 @@ class view_helper {
                'showcourses' => 1, 'id' => 1, 'user' => $this->userid(), 'logformat' => 'showashtml', ]);
             echo $this->OUTPUT->single_button($logurl, 'Logs', 'get');
         }
+        $printurl = attendanceregister_makeurl(
+            $this->register,
+            $this->userid(),
+            null,
+            ATTENDANCEREGISTER_ACTION_PRINTABLE,
+            ['format' => 'pdf']
+        );
+        echo $this->OUTPUT->single_button($printurl, get_string('print_report', 'attendanceregister'), 'get');
         echo $this->OUTPUT->container_end();
     }
 
