@@ -94,6 +94,8 @@ class view_helper {
                     attendanceregister_force_recalc_user_sessions($register, $user->id, $progressbar, true);
                     // No delete needed, having done before [issue #14].
                 }
+                // TODO $groupid???
+                $groupid = '';
                 $this->trackedusers = new \attendanceregister_tracked_users($register, $usercaps,  $groupid);
             } else {
                 $this->active_user->recalculate($this);
@@ -109,6 +111,8 @@ class view_helper {
         if ($this->userid()) {
             $this->usersessions = new \attendanceregister_user_sessions($this->register, $this->userid(), $this->usercaps);
         } else {
+            // TODO $groupid???
+            $groupid = '';
             $this->trackedusers = new \attendanceregister_tracked_users($this->register, $this->usercaps, $groupid);
         }
     }
@@ -182,6 +186,7 @@ class view_helper {
                     $this->mform = new \mod_attendanceregister_selfcertification_edit_form(null, $customformdata);
     
                     return function() {
+                        global $PAGE;
                         if (attendanceregister__iscurrentuser($this->userid())) {
                             require_capability(ATTENDANCEREGISTER_CAPABILITY_ADD_OWN_OFFLINE_SESSIONS, $this->context);
                         } else {

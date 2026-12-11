@@ -63,7 +63,7 @@ class attendanceregister_tracked_users {
      * @param attendanceregister_user_capablities $usercaps
      * @param int $groupid
      */
-    public function __construct($register, attendanceregister_user_capablities $usercaps, $groupid) {
+    public function __construct($register, attendanceregister_user_capablities $usercaps, string $groupid) {
         $this->register = $register;
         $this->usercaps = $usercaps;
         $this->users = attendanceregister_get_tracked_users($register, $groupid);

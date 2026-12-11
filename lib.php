@@ -581,7 +581,7 @@ function attendanceregister_check_user_sessions_need_update($register, $userid, 
  * @param string $groupid
  * @return array of users
  */
-function attendanceregister_get_tracked_users($register, $groupid = '') {
+function attendanceregister_get_tracked_users($register, string $groupid = '') {
     return attendanceregister__get_tracked_users($register, $groupid);
 }
 

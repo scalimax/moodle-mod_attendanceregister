@@ -92,7 +92,7 @@ class classes_test extends \advanced_testcase {
             $this->assertTrue($usercaps->canview($this->userid));
             $this->assertFalse($usercaps->canddeletesession($this->userid));
             $this->assertFalse($usercaps->canaddsession($record, $this->userid));
-            $class2 = new \attendanceregister_tracked_users($record, $usercaps, 0);
+            $class2 = new \attendanceregister_tracked_users($record, $usercaps, '');
             $this->assertNotEmpty($class2->html_table());
             $class3 = new \attendanceregister_user_sessions($record, $this->userid, $usercaps);
             $this->assertNotEmpty($class3->html_table());
@@ -109,7 +109,7 @@ class classes_test extends \advanced_testcase {
             $usercaps->canview($this->userid);
             $usercaps->canddeletesession($this->userid);
             $usercaps->canaddsession($record, $this->userid);
-            $class2 = new \attendanceregister_tracked_users($record, $usercaps, 0);
+            $class2 = new \attendanceregister_tracked_users($record, $usercaps, '');
             $this->assertNotEmpty($class2->html_table());
             $class3 = new \attendanceregister_user_sessions($record, $this->userid, $usercaps);
             $this->assertNotEmpty($class3->html_table());
